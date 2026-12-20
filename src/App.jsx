@@ -13,6 +13,7 @@ const samples = [
 ]
 
 const countWords = (text) => text.trim() ? text.trim().split(/\s+/).length : 0
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080').replace(/\/$/, '')
 
 function App() {
   const [emailContent, setEmailContent] = useState('')
@@ -29,7 +30,7 @@ function App() {
     setError('')
     setCopied(false)
     try {
-      const response = await axios.post('http://localhost:8080/api/email/generate', {
+      const response = await axios.post(`${apiBaseUrl}/api/email/generate`, {
         emailContent,
         tone,
       })
