@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
+stitch_minimalist_email_generator_ui/
 
 # Editor directories and files
 .vscode/*
