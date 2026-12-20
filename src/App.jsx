@@ -13,7 +13,10 @@ const samples = [
 ]
 
 const countWords = (text) => text.trim() ? text.trim().split(/\s+/).length : 0
-const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080').replace(/\/$/, '')
+const defaultApiBaseUrl = import.meta.env.DEV ? 'http://localhost:8080' : 'https://emailgeneratorbackend.vercel.app'
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL
+const isLocalApiUrl = ['http://localhost', 'https://localhost', 'http://127.0.0.1', 'https://127.0.0.1'].some((prefix) => configuredApiBaseUrl?.startsWith(prefix))
+const apiBaseUrl = (import.meta.env.PROD && isLocalApiUrl ? defaultApiBaseUrl : configuredApiBaseUrl || defaultApiBaseUrl).replace(/\/$/, '')
 
 function App() {
   const [emailContent, setEmailContent] = useState('')
